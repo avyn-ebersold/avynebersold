@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avyn Ebersold</title>
+  <meta name="description" content="Avyn Ebersold — Electrical Engineering & ALIS (Chinese) student at Georgia Tech." />
+
+  <!-- Clean, minimalist typography with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & COLOR PALETTE
+       ========================================================================== */
+    :root {
+      --bg-page: #F5F0E6;
+      --bg-tile: #FAF6EE;
+      --bg-tile-hover: #F3ECE0;
+      --bg-modal: #FAF6EE;
+      --text-primary: #3A2B22;
+      --text-secondary: rgba(58, 43, 34, 0.78);
+      --text-muted: rgba(58, 43, 34, 0.56);
+      --bg-art-stroke: #8A7262;
+      --border-hairline: rgba(58, 43, 34, 0.16);
+      --border-hover: rgba(58, 43, 34, 0.38);
+      --shadow-hover: 0 6px 18px rgba(58, 43, 34, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-cjk: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Heiti SC', sans-serif;
+    }
+
+    /* ==========================================================================
+       BASE & STRICT NO-SCROLL VIEWPORT LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       SUBTLE MODERN OUTLINE BACKGROUND ART (SCATTERED DESK FEEL, OFF-SCREEN BLEED)
+       LEFT: VERTICAL BREADBOARD | RIGHT: CHINESE IC DATASHEET
+       ========================================================================== */
+    .bg-art {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      color: var(--bg-art-stroke);
+      opacity: 0.22;
+      user-select: none;
+      height: min(94dvh, 740px);
+      width: auto;
+    }
+
+    .bg-art-left {
+      top: 53%;
+      left: clamp(-95px, -3.5vw, -36px);
+      transform: translateY(-50%) rotate(-11deg);
+      transform-origin: center center;
+    }
+
+    .bg-art-right {
+      top: 47%;
+      right: clamp(-105px, -4vw, -42px);
+      transform: translateY(-50%) rotate(8deg);
+      transform-origin: center center;
+    }
+
+    @media (max-width: 1280px) {
+      .bg-art {
+        opacity: 0.14;
+      }
+    }
+
+    /* Hide side art on small viewports */
+    @media (max-width: 1024px) {
+      .bg-art {
+        display: none;
+      }
+    }
+
+    /* Main centered container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 720px);
+      max-height: calc(100dvh - 3.2rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.8rem, 2dvh, 1.4rem);
+    }
+
+    /* ==========================================================================
+       HEADER & TYPING ANIMATION
+       ========================================================================== */
+    .site-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.2rem, 0.6dvh, 0.45rem);
+    }
+
+    .site-title {
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .typewriter-row {
+      min-height: 1.5em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: clamp(0.78rem, 1.8vw, 0.98rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .typewriter-text {
+      transition: color 0.15s ease;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 2px;
+      background-color: currentColor;
+      animation: blink 0.9s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       DESKTOP 6-COLUMN TILE GRID
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(0.5rem, 1.4dvh, 0.85rem);
+      width: 100%;
+    }
+
+    /* Base Tile Styling (Hard Corners) */
+    .tile {
+      position: relative;
+      background-color: var(--bg-tile);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0;
+      padding: clamp(0.75rem, 1.8dvh, 1.15rem) clamp(0.85rem, 1.8vw, 1.2rem);
+      color: var(--text-primary);
+      text-decoration: none;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(0.3rem, 0.8dvh, 0.5rem);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    /* Interactive Tiles (Projects & LinkedIn) */
+    button.tile,
+    a.tile {
+      cursor: pointer;
+    }
+
+    button.tile:hover,
+    a.tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background-color: var(--bg-tile-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    button.tile:focus-visible,
+    a.tile:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    /* Grid Spans (Desktop) */
+    .tile-about { grid-column: span 6; }
+    .tile-project { grid-column: span 2; }
+    .tile-link { grid-column: span 3; }
+    .tile-contact { grid-column: span 3; }
+
+    /* Extra bottom padding on calligraphy tile so description clears the glued badge */
+    .tile-calligraphy {
+      padding-bottom: clamp(1.7rem, 3.2dvh, 2.15rem);
+    }
+
+    /* Tile Typography */
+    .tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    .tile-label {
+      font-size: clamp(0.66rem, 1.3vw, 0.72rem);
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
+    }
+
+    .tile-title {
+      font-size: clamp(0.84rem, 1.6vw, 0.96rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .tile-desc {
+      font-size: clamp(0.74rem, 1.45vw, 0.84rem);
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .tile-about .tile-desc {
+      font-size: clamp(0.75rem, 1.5vw, 0.86rem);
+      line-height: 1.5;
+    }
+
+    .tile-mono-value {
+      font-family: var(--font-mono);
+      font-size: clamp(0.72rem, 1.4vw, 0.82rem);
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    /* "in progress" badge glued to bottom-right corner */
+    .badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0;
+      border-top: 1px solid rgba(154, 107, 22, 0.3);
+      border-left: 1px solid rgba(154, 107, 22, 0.3);
+      border-right: none;
+      border-bottom: none;
+      background-color: rgba(154, 107, 22, 0.09);
+      color: #8A5D10;
+      font-family: var(--font-mono);
+      font-size: clamp(0.58rem, 1.1vw, 0.64rem);
+      font-weight: 500;
+      white-space: nowrap;
+      text-transform: lowercase;
+    }
+
+    /* Subtle arrow indicator */
+    .tile-arrow {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    a.tile:hover .tile-arrow,
+    button.tile:hover .tile-arrow {
+      color: var(--text-primary);
+      transform: translate(2px, -2px);
+    }
+
+    /* ==========================================================================
+       FOOTER (PINNED TO VERY BOTTOM OF VIEWPORT)
+       ========================================================================== */
+    .site-footer {
+      position: fixed;
+      bottom: clamp(0.55rem, 1.6dvh, 1.1rem);
+      left: 0;
+      right: 0;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: clamp(0.64rem, 1.2vw, 0.72rem);
+      color: var(--text-muted);
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       MOBILE 2-COLUMN LAYOUT (STRICT ZERO-SCROLL ON SMALL SCREENS)
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .container {
+        width: 92vw;
+        gap: clamp(0.5rem, 1.3dvh, 0.85rem);
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.42rem, 1.1dvh, 0.65rem);
+      }
+
+      .tile {
+        padding: clamp(0.55rem, 1.3dvh, 0.8rem) clamp(0.65rem, 2.5vw, 0.85rem);
+        gap: clamp(0.2rem, 0.55dvh, 0.35rem);
+      }
+
+      .tile-calligraphy {
+        padding-bottom: clamp(1.45rem, 2.8dvh, 1.75rem);
+      }
+
+      .tile-about { grid-column: span 2; }
+      .tile-calligraphy { grid-column: span 2; }
+      .tile-esp32 { grid-column: span 1; }
+      .tile-rppg { grid-column: span 1; }
+      .tile-link { grid-column: span 1; }
+      .tile-contact { grid-column: span 1; }
+
+      .tile-about .tile-desc {
+        font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+        line-height: 1.42;
+      }
+
+      .tile-title {
+        font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+      }
+
+      .tile-desc {
+        font-size: clamp(0.66rem, 2.7vw, 0.75rem);
+        line-height: 1.35;
+      }
+
+      .tile-mono-value {
+        font-size: clamp(0.62rem, 2.5vw, 0.72rem);
+      }
+    }
+
+    /* ==========================================================================
+       PROJECT MODAL DIALOG & IMAGE CAROUSEL (SCROLLABLE, UNCROPPED IMAGES)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(58, 43, 34, 0.36);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: min(94vw, 600px);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-modal);
+      border: 1px solid var(--border-hover);
+      border-radius: 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      box-shadow: 0 20px 50px rgba(58, 43, 34, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      transform: translateY(8px) scale(0.985);
+      transition: transform 0.2s ease;
+    }
+
+    /* Prevent flex-shrink from squishing images or hiding captions when scrolling */
+    .modal-card > * {
+      flex-shrink: 0;
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-title {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .modal-meta {
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+
+    .modal-close {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 0;
+      border: 1px solid var(--border-hairline);
+      background-color: transparent;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background-color: var(--bg-tile-hover);
+      border-color: var(--border-hover);
+    }
+
+    .modal-close:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    /* Media & Carousel (Full uncropped images + always-visible caption bar) */
+    .modal-media {
+      width: 100%;
+      border-radius: 0;
+      border: 1px solid var(--border-hairline);
+      background-color: #EFE9DC;
+      overflow: hidden;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      background-color: #EFE9DC;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      align-items: center;
+      transition: transform 0.26s ease;
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #EFE9DC;
+    }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .modal-img-placeholder {
+      width: 100%;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 0;
+      border: 1px solid var(--border-hover);
+      background-color: rgba(250, 246, 238, 0.92);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--bg-tile);
+      border-color: var(--text-primary);
+    }
+
+    .carousel-btn:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 1px;
+    }
+
+    .carousel-btn-prev { left: 0.5rem; }
+    .carousel-btn-next { right: 0.5rem; }
+
+    .carousel-footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-tile);
+    }
+
+    .carousel-caption {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .carousel-counter {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 0.1rem;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .modal-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: lowercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.25rem;
+    }
+
+    .modal-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-primary);
+      background-color: #EFE9DC;
+      border: 1px solid var(--border-hairline);
+      border-radius: 0;
+      padding: 0.2rem 0.55rem;
+      text-transform: lowercase;
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT BACKGROUND ART: VERTICAL BREADBOARD OUTLINE (ANGLED & BLEEDING OFF-EDGE) -->
+  <svg
+    class="bg-art bg-art-left"
+    viewBox="0 0 260 640"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- Breadboard Outer Frame -->
+      <rect x="46" y="18" width="168" height="604" />
+      <!-- Side Power Rail Dividers -->
+      <line x1="76" y1="18" x2="76" y2="622" />
+      <line x1="184" y1="18" x2="184" y2="622" />
+      <!-- Power Rail Guide Lines (+ / -) -->
+      <line x1="54" y1="36" x2="54" y2="604" stroke-dasharray="2 8" />
+      <line x1="68" y1="36" x2="68" y2="604" stroke-dasharray="2 8" />
+      <line x1="192" y1="36" x2="192" y2="604" stroke-dasharray="2 8" />
+      <line x1="206" y1="36" x2="206" y2="604" stroke-dasharray="2 8" />
+
+      <!-- Center IC Trench -->
+      <rect x="125" y="18" width="10" height="604" />
+
+      <!-- Subtle Breadboard Tie-Point Grid Hints -->
+      <line x1="88" y1="36" x2="116" y2="36" stroke-dasharray="2 6" />
+      <line x1="144" y1="36" x2="172" y2="36" stroke-dasharray="2 6" />
+      <line x1="88" y1="598" x2="116" y2="598" stroke-dasharray="2 6" />
+      <line x1="144" y1="598" x2="172" y2="598" stroke-dasharray="2 6" />
+
+      <!-- TOP MODULE: ESP32-C6 Dev Board (spanning center trench) -->
+      <rect x="92" y="42" width="76" height="176" />
+      <!-- Dual USB-C Ports at top edge -->
+      <rect x="100" y="34" width="22" height="16" />
+      <rect x="138" y="34" width="22" height="16" />
+      <!-- SMD IC & Reset/Boot Buttons on Board -->
+      <rect x="120" y="66" width="22" height="22" />
+      <rect x="102" y="70" width="10" height="10" />
+      <circle cx="107" cy="75" r="2.2" />
+      <!-- RF Metal Shield Box -->
+      <rect x="102" y="116" width="56" height="68" />
+      <!-- PCB Meander Antenna at bottom of ESP32 -->
+      <polyline points="108,210 108,194 116,194 116,208 124,208 124,194 132,194 132,208 140,208 140,194 148,194 148,210" />
+      <!-- Header Pins along both sides of ESP32 -->
+      <line x1="92" y1="58" x2="86" y2="58" />
+      <line x1="92" y1="74" x2="86" y2="74" />
+      <line x1="92" y1="90" x2="86" y2="90" />
+      <line x1="92" y1="106" x2="86" y2="106" />
+      <line x1="92" y1="122" x2="86" y2="122" />
+      <line x1="92" y1="138" x2="86" y2="138" />
+      <line x1="92" y1="154" x2="86" y2="154" />
+      <line x1="92" y1="170" x2="86" y2="170" />
+      <line x1="92" y1="186" x2="86" y2="186" />
+      <line x1="92" y1="202" x2="86" y2="202" />
+      <line x1="168" y1="58" x2="174" y2="58" />
+      <line x1="168" y1="74" x2="174" y2="74" />
+      <line x1="168" y1="90" x2="174" y2="90" />
+      <line x1="168" y1="106" x2="174" y2="106" />
+      <line x1="168" y1="122" x2="174" y2="122" />
+      <line x1="168" y1="138" x2="174" y2="138" />
+      <line x1="168" y1="154" x2="174" y2="154" />
+      <line x1="168" y1="170" x2="174" y2="170" />
+      <line x1="168" y1="186" x2="174" y2="186" />
+      <line x1="168" y1="202" x2="174" y2="202" />
+
+      <!-- MIDDLE: 4 Tactile Pushbuttons Aligned Vertically -->
+      <g>
+        <rect x="108" y="250" width="44" height="44" />
+        <circle cx="130" cy="272" r="13" />
+        <circle cx="114" cy="256" r="1.5" />
+        <circle cx="146" cy="256" r="1.5" />
+        <circle cx="114" cy="288" r="1.5" />
+        <circle cx="146" cy="288" r="1.5" />
+
+        <rect x="108" y="306" width="44" height="44" />
+        <circle cx="130" cy="328" r="13" />
+        <circle cx="114" cy="312" r="1.5" />
+        <circle cx="146" cy="312" r="1.5" />
+        <circle cx="114" cy="344" r="1.5" />
+        <circle cx="146" cy="344" r="1.5" />
+
+        <rect x="108" y="362" width="44" height="44" />
+        <circle cx="130" cy="384" r="13" />
+        <circle cx="114" cy="368" r="1.5" />
+        <circle cx="146" cy="368" r="1.5" />
+        <circle cx="114" cy="400" r="1.5" />
+        <circle cx="146" cy="400" r="1.5" />
+
+        <rect x="108" y="418" width="44" height="44" />
+        <circle cx="130" cy="440" r="13" />
+        <circle cx="114" cy="424" r="1.5" />
+        <circle cx="146" cy="424" r="1.5" />
+        <circle cx="114" cy="456" r="1.5" />
+        <circle cx="146" cy="456" r="1.5" />
+      </g>
+
+      <!-- Small TO-92 Transistor Below Buttons -->
+      <path d="M 112 488 A 8 8 0 0 1 128 488 L 128 494 L 112 494 Z" />
+
+      <!-- BOTTOM: Round Speaker / Piezo Buzzer -->
+      <circle cx="130" cy="548" r="28" />
+      <circle cx="130" cy="548" r="16" stroke-dasharray="3 3" />
+      <circle cx="130" cy="548" r="4" />
+
+      <!-- SIDE BREAKOUT: 5-Way Navigation Switch (Right-Lower Edge) -->
+      <rect x="174" y="454" width="66" height="64" />
+      <circle cx="182" cy="462" r="3" />
+      <circle cx="232" cy="462" r="3" />
+      <circle cx="232" cy="510" r="3" />
+      <rect x="197" y="476" width="20" height="20" />
+      <circle cx="207" cy="486" r="5" />
+
+      <!-- SWEEPING JUMPER WIRES (Organic Curved Paths) -->
+      <path d="M 174 122 C 236 168, 250 284, 214 454" />
+      <path d="M 174 138 C 224 190, 236 310, 198 454" />
+      <path d="M 174 170 C 216 218, 212 360, 186 454" />
+      <path d="M 86 106 C 32 150, 22 250, 108 272" />
+      <path d="M 86 154 C 18 220, 14 316, 108 328" />
+      <path d="M 86 186 C 28 260, 20 374, 108 384" />
+      <path d="M 86 202 C 36 300, 34 432, 108 440" />
+      <path d="M 68 548 C 44 548, 44 488, 112 488" />
+      <path d="M 68 88 C 52 88, 52 58, 86 58" />
+      <path d="M 192 74 C 216 74, 216 106, 174 106" />
+    </g>
+  </svg>
+
+  <!-- RIGHT BACKGROUND ART: CHINESE IC CHIP DATASHEET EDGE (ANGLED & BLEEDING OFF-EDGE) -->
+  <svg
+    class="bg-art bg-art-right"
+    viewBox="0 0 280 640"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <g stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- Datasheet Page Frame (open on right edge like a cropped printed page) -->
+      <polyline points="278,18 18,18 18,622 278,622" />
+      <line x1="18" y1="68" x2="278" y2="68" />
+      <line x1="18" y1="590" x2="278" y2="590" />
+
+      <!-- Header Text -->
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+        <text x="32" y="42" font-size="13" font-weight="600" letter-spacing="1">集成电路数据手册</text>
+        <text x="32" y="58" font-size="9.5" font-family="'JetBrains Mono', monospace">ESP32-C6 · RISC-V · V1.4</text>
+        <text x="206" y="42" font-size="9.5" font-family="'JetBrains Mono', monospace">DOC-042</text>
+      </g>
+
+      <!-- SECTION 1: PINOUT DIAGRAM (引脚定义) -->
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+        <text x="32" y="92" font-size="11" font-weight="600">1. 引脚定义 (QFN-32)</text>
+      </g>
+      <line x1="32" y1="99" x2="262" y2="99" stroke-dasharray="2 3" />
+
+      <!-- QFN Package Outline -->
+      <rect x="86" y="136" width="116" height="116" />
+      <rect x="104" y="154" width="80" height="80" stroke-dasharray="3 3" />
+      <circle cx="98" cy="148" r="3" />
+      <g fill="currentColor" stroke="none" font-family="'JetBrains Mono', monospace" font-size="8.5" text-anchor="middle">
+        <text x="144" y="191">IC-C6</text>
+        <text x="144" y="204">顶视图</text>
+      </g>
+
+      <!-- Top Pins -->
+      <line x1="104" y1="122" x2="104" y2="136" />
+      <line x1="124" y1="122" x2="124" y2="136" />
+      <line x1="144" y1="122" x2="144" y2="136" />
+      <line x1="164" y1="122" x2="164" y2="136" />
+      <line x1="184" y1="122" x2="184" y2="136" />
+      <!-- Bottom Pins -->
+      <line x1="104" y1="252" x2="104" y2="266" />
+      <line x1="124" y1="252" x2="124" y2="266" />
+      <line x1="144" y1="252" x2="144" y2="266" />
+      <line x1="164" y1="252" x2="164" y2="266" />
+      <line x1="184" y1="252" x2="184" y2="266" />
+      <!-- Left Pins & Labels -->
+      <line x1="72" y1="154" x2="86" y2="154" />
+      <line x1="72" y1="174" x2="86" y2="174" />
+      <line x1="72" y1="194" x2="86" y2="194" />
+      <line x1="72" y1="214" x2="86" y2="214" />
+      <line x1="72" y1="234" x2="86" y2="234" />
+      <!-- Right Pins & Labels -->
+      <line x1="202" y1="154" x2="216" y2="154" />
+      <line x1="202" y1="174" x2="216" y2="174" />
+      <line x1="202" y1="194" x2="216" y2="194" />
+      <line x1="202" y1="214" x2="216" y2="214" />
+      <line x1="202" y1="234" x2="216" y2="234" />
+
+      <g fill="currentColor" stroke="none" font-family="'JetBrains Mono', monospace" font-size="8">
+        <text x="34" y="157">VDD3P3</text>
+        <text x="34" y="177">CHIP_EN</text>
+        <text x="34" y="197">GPIO_0</text>
+        <text x="34" y="217">SPI_CLK</text>
+        <text x="34" y="237">GND</text>
+
+        <text x="222" y="157">UART_TX</text>
+        <text x="222" y="177">UART_RX</text>
+        <text x="222" y="197">PWM_OUT</text>
+        <text x="222" y="217">XTAL_P</text>
+        <text x="222" y="237">XTAL_N</text>
+      </g>
+
+      <!-- SECTION 2: ELECTRICAL CHARACTERISTICS TABLE (电气特性) -->
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+        <text x="32" y="302" font-size="11" font-weight="600">2. 电气特性参数</text>
+      </g>
+      <rect x="32" y="312" width="232" height="122" />
+      <line x1="32" y1="336" x2="264" y2="336" />
+      <line x1="32" y1="360" x2="264" y2="360" />
+      <line x1="32" y1="384" x2="264" y2="384" />
+      <line x1="32" y1="408" x2="264" y2="408" />
+      <line x1="126" y1="312" x2="126" y2="434" />
+      <line x1="196" y1="312" x2="196" y2="434" />
+
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.8">
+        <text x="38" y="328" font-weight="600">参数名称</text>
+        <text x="134" y="328" font-weight="600">典型值</text>
+        <text x="206" y="328" font-weight="600">单位</text>
+
+        <text x="38" y="352">工作电压</text>
+        <text x="134" y="352" font-family="'JetBrains Mono', monospace">3.0 ~ 3.6</text>
+        <text x="206" y="352" font-family="'JetBrains Mono', monospace">V</text>
+
+        <text x="38" y="376">时钟主频</text>
+        <text x="134" y="376" font-family="'JetBrains Mono', monospace">160</text>
+        <text x="206" y="376" font-family="'JetBrains Mono', monospace">MHz</text>
+
+        <text x="38" y="400">工作温度</text>
+        <text x="134" y="400" font-family="'JetBrains Mono', monospace">-40 ~ +85</text>
+        <text x="206" y="400" font-family="'JetBrains Mono', monospace">°C</text>
+
+        <text x="38" y="424">休眠电流</text>
+        <text x="134" y="424" font-family="'JetBrains Mono', monospace">7.0</text>
+        <text x="206" y="424" font-family="'JetBrains Mono', monospace">μA</text>
+      </g>
+
+      <!-- SECTION 3: PACKAGE MECHANICAL DRAWING (封装尺寸) -->
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+        <text x="32" y="468" font-size="11" font-weight="600">3. 封装机械尺寸 (单位: mm)</text>
+      </g>
+      <line x1="32" y1="475" x2="262" y2="475" stroke-dasharray="2 3" />
+
+      <!-- Side Profile Outline -->
+      <rect x="52" y="514" width="164" height="24" />
+      <line x1="66" y1="538" x2="66" y2="544" />
+      <line x1="88" y1="538" x2="88" y2="544" />
+      <line x1="110" y1="538" x2="110" y2="544" />
+      <line x1="132" y1="538" x2="132" y2="544" />
+      <line x1="154" y1="538" x2="154" y2="544" />
+      <line x1="176" y1="538" x2="176" y2="544" />
+      <line x1="198" y1="538" x2="198" y2="544" />
+
+      <!-- Dimension Lines -->
+      <line x1="52" y1="494" x2="52" y2="510" />
+      <line x1="216" y1="494" x2="216" y2="510" />
+      <line x1="52" y1="500" x2="216" y2="500" />
+      <line x1="224" y1="514" x2="244" y2="514" />
+      <line x1="224" y1="544" x2="244" y2="544" />
+      <line x1="236" y1="514" x2="236" y2="544" />
+
+      <g fill="currentColor" stroke="none" font-family="'JetBrains Mono', monospace" font-size="8.5">
+        <text x="108" y="496">5.00 ±0.10</text>
+        <text x="242" y="532">0.85</text>
+        <text x="32" y="572" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.5">注：所有未标注公差均为 ±0.05 mm</text>
+      </g>
+
+      <!-- Footer Text -->
+      <g fill="currentColor" stroke="none" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.5">
+        <text x="32" y="610">半导体技术规格书</text>
+        <text x="218" y="610" font-family="'JetBrains Mono', monospace">第 4 页</text>
+      </g>
+    </g>
+  </svg>
+
+  <main class="container">
+    <!-- HEADER -->
+    <header class="site-header">
+      <h1 class="site-title">Avyn Ebersold</h1>
+      <div class="typewriter-row" aria-live="polite">
+        <span id="typewriter-text" class="typewriter-text"></span>
+        <span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <!-- TILE GRID -->
+    <section class="bento-grid" aria-label="Portfolio links and projects">
+      <!-- Row 1: About (Full Width) -->
+      <article class="tile tile-about">
+        <p class="tile-desc">
+          Undergraduate student at Georgia Tech studying Electrical Engineering and Applied Languages & Intercultural Studies (Chinese). Experienced enthusiast of hands-on hardware like PCBs, FPGAs, and embedded systems. Currently training to be a Prototyping Instructor at the Invention Studio.
+        </p>
+      </article>
+
+      <!-- Row 2: Projects (Pop-up Triggers) -->
+      <button type="button" class="tile tile-project tile-calligraphy" data-project="calligraphy">
+        <div class="tile-top">
+          <span class="tile-title">Calligraphy Machine</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+        </div>
+        <p class="tile-desc">4-DOF Mandarin voice-controlled sand calligraphy robot</p>
+        <span class="badge">in progress</span>
+      </button>
+
+      <button type="button" class="tile tile-project tile-esp32" data-project="esp32">
+        <div class="tile-top">
+          <span class="tile-title">ESP32-C6 Gaming System</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+        </div>
+        <p class="tile-desc">Real-time RISC-V embedded console & multi-peripheral breadboard</p>
+      </button>
+
+      <button type="button" class="tile tile-project tile-rppg" data-project="rppg">
+        <div class="tile-top">
+          <span class="tile-title">rPPG Heart Rate Monitor</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+        </div>
+        <p class="tile-desc">Contactless facial heart rate extraction on Raspberry Pi 5</p>
+      </button>
+
+      <!-- Row 3: LinkedIn & Contact -->
+      <a
+        href="https://www.linkedin.com/in/avynebersold"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tile tile-link"
+      >
+        <div class="tile-top">
+          <span class="tile-title">LinkedIn</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+        </div>
+        <span class="tile-mono-value">linkedin.com/in/avynebersold</span>
+      </a>
+
+      <!-- Plain non-clickable tile (no mailto or href) -->
+      <div class="tile tile-contact">
+        <div class="tile-top">
+          <span class="tile-title">Contact</span>
+        </div>
+        <span class="tile-mono-value">avyn [at] gatech [dot] edu</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (PINNED TO VERY BOTTOM OF SCREEN) -->
+  <footer class="site-footer">last updated december 2026</footer>
+
+  <!-- MODAL SHELL (Content & images are injected only when a project tile is clicked) -->
+  <div
+    id="project-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-meta" class="modal-meta"></p>
+        </div>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close project details">
+          ×
+        </button>
+      </div>
+      <div id="modal-media" class="modal-media"></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-tags" class="modal-tags"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. HEADER TYPING-AND-DELETING ANIMATION
+       ========================================================================== */
+    (function initTypewriter() {
+      const roles = [
+        { text: 'electrical engineer'},
+        { text: 'georgia tech undergrad'},
+        { text: 'chinese major pursuer'},
+        { text: 'placeholder aslkfjalsdfjaslkdfjasldkfjaklsdfjklsa'},
+      ];
+
+      const textEl = document.getElementById('typewriter-text');
+      const cursorEl = document.getElementById('typewriter-cursor');
+
+      let roleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      const TYPE_SPEED = 58;
+      const DELETE_SPEED = 32;
+      const PAUSE_END = 1650;
+      const PAUSE_NEXT = 320;
+
+      function tick() {
+        const current = roles[roleIndex];
+        textEl.style.color = '#9A6B16';
+        cursorEl.style.backgroundColor = '#9A6B16';
+
+        if (!isDeleting) {
+          charIndex++;
+          textEl.textContent = current.text.slice(0, charIndex);
+
+          if (charIndex === current.text.length) {
+            isDeleting = true;
+            setTimeout(tick, PAUSE_END);
+            return;
+          }
+          setTimeout(tick, TYPE_SPEED);
+        } else {
+          charIndex--;
+          textEl.textContent = current.text.slice(0, charIndex);
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(tick, PAUSE_NEXT);
+            return;
+          }
+          setTimeout(tick, DELETE_SPEED);
+        }
+      }
+
+      tick();
+    })();
+
+    /* ==========================================================================
+       2. PROJECT MODAL DATA & MULTI-IMAGE CAROUSEL
+       --------------------------------------------------------------------------
+       Each project supports 1 or more entries inside `images: [ ... ]`.
+       If you list 2+ images, the modal automatically displays an interactive
+       carousel with arrows, keyboard navigation, swipe support, and captions.
+       ========================================================================== */
+    const PROJECTS = {
+      calligraphy: {
+        title: '4-DOF Voice-Controlled CNC Calligraphy Machine',
+        meta: 'oct 2026 – present · in progress',
+        images: [
+          {
+            src: 'images/xsfj_parts.jpeg',
+            alt: '4-DOF Voice-Controlled CNC Calligraphy Machine hardware components',
+            caption: 'Mechanical and electrical hardware components for the 4-DOF sand calligraphy rig.'
+          }
+        ],
+        description:
+          '4-axis motion control system combining a Raspberry Pi 5 I2S Mandarin voice pipeline with a Verilog FPGA controller (SPI interface, hardware FIFO buffer, Bresenham stepper interpolator, and 50 Hz PWM generators).',
+        highlightsLabel: 'hardware highlights',
+        highlights:
+          'Custom 100W 20V USB-C PD multi-rail power and driver PCB, dual 5A buck converters isolating logic and actuator rails, bipolar stepper drivers at 0.0125 mm spatial resolution with sensorless back-EMF homing, a CAD-modeled quill-and-spline rotary pen, and an automated servo-actuated leveling rake for sand-bed resets.',
+        tags: ['verilog', 'fpga', 'kicad', 'raspberry pi 5', '4-dof cnc']
+      },
+      esp32: {
+        title: 'ESP32-C6 Real-Time Embedded Gaming System',
+        meta: 'nov 2026',
+        images: [
+          {
+            src: 'images/game.jpeg',
+            alt: 'ESP32-C6 Real-Time Embedded Gaming System breadboard',
+            caption: 'Game as seen on the 144x144 display.'
+          },
+          {
+            src: 'images/game_wiring.jpeg',
+            alt: 'ESP32-C6 Real-Time Embedded Gaming System breadboard',
+            caption: 'Multi-peripheral ESP32-C6 breadboard with tactile switches, 5-way nav switch, and speaker.'
+          }
+        ],
+        description:
+          'Real-time embedded C firmware developed for a 32-bit RISC-V ESP32-C6 using ESP-IDF and PlatformIO.',
+        highlightsLabel: 'technical highlights',
+        highlights:
+          'Custom heap-allocated doubly linked list, RTOS 40 ms frame loop, dirty-region sprite blitting, and static-buffer HUD caching to prevent display flicker under heavy load. Built and validated on a multi-peripheral breadboard with a UART color uLCD screen, speaker amplifier circuit, 5-way navigation switch, pushbuttons, LED, and serial debug telemetry.',
+        tags: ['embedded c', 'esp32-c6', 'risc-v', 'rtos', 'uart']
+      },
+      rppg: {
+        title: 'Raspberry Pi Remote Photoplethysmography (rPPG) System',
+        meta: 'sep 2026',
+        images: [
+          {
+            src: 'images/photopleth.jpeg',
+            alt: 'Raspberry Pi Remote Photoplethysmography System',
+            caption: 'Raspberry Pi 5 and Camera Module 3 setup for contactless heart rate extraction.'
+          }
+        ],
+        description:
+          'Contactless heart rate monitor built on a Raspberry Pi 5 with Camera Module 3, thermal pads, and active fan cooling for real-time facial video processing over SSH.',
+        highlightsLabel: 'technical highlights',
+        highlights:
+          'Python and OpenCV pipeline isolating forehead tracking for signal reliability, buffering 10 seconds of green-channel intensity, filtering non-vital noise with a Butterworth bandpass filter, and extracting heart rate via Fast Fourier Transform (FFT).',
+        tags: ['python', 'opencv', 'dsp / fft', 'raspberry pi 5']
+      }
+    };
+
+    (function initModals() {
+      const modal = document.getElementById('project-modal');
+      const modalCard = modal.querySelector('.modal-card');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalMedia = document.getElementById('modal-media');
+      const modalBody = document.getElementById('modal-body');
+      const modalTags = document.getElementById('modal-tags');
+      const closeBtn = document.getElementById('modal-close');
+
+      let lastFocusedEl = null;
+      let activeSlides = [];
+      let currentSlide = 0;
+      let trackEl = null;
+      let captionEl = null;
+      let counterEl = null;
+
+      function updateCarousel() {
+        if (!trackEl || activeSlides.length === 0) return;
+        trackEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+        if (captionEl) {
+          captionEl.textContent = activeSlides[currentSlide].caption || '';
+        }
+        if (counterEl) {
+          counterEl.textContent = `${currentSlide + 1} / ${activeSlides.length}`;
+        }
+      }
+
+      function stepSlide(delta) {
+        if (activeSlides.length <= 1) return;
+        currentSlide = (currentSlide + delta + activeSlides.length) % activeSlides.length;
+        updateCarousel();
+      }
+
+      function buildMedia(images) {
+        modalMedia.innerHTML = '';
+        activeSlides = Array.isArray(images) ? images : [];
+        currentSlide = 0;
+        trackEl = null;
+        captionEl = null;
+        counterEl = null;
+
+        if (activeSlides.length === 0) {
+          modalMedia.style.display = 'none';
+          return;
+        }
+        modalMedia.style.display = 'block';
+
+        const stage = document.createElement('div');
+        stage.className = 'carousel-stage';
+
+        const track = document.createElement('div');
+        track.className = 'carousel-track';
+        trackEl = track;
+
+        activeSlides.forEach((item) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.alt || '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.setAttribute('fetchpriority', 'low');
+
+          img.onerror = function () {
+            slide.innerHTML = '';
+            const placeholder = document.createElement('div');
+            placeholder.className = 'modal-img-placeholder';
+            placeholder.textContent = `add ${item.src} to display project photo`;
+            slide.appendChild(placeholder);
+          };
+
+          slide.appendChild(img);
+          track.appendChild(slide);
+        });
+
+        stage.appendChild(track);
+
+        // Add carousel controls & touch swipe only when 2+ images are present
+        if (activeSlides.length > 1) {
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'carousel-btn carousel-btn-prev';
+          prevBtn.setAttribute('aria-label', 'Previous image');
+          prevBtn.innerHTML = '‹';
+          prevBtn.addEventListener('click', () => stepSlide(-1));
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'carousel-btn carousel-btn-next';
+          nextBtn.setAttribute('aria-label', 'Next image');
+          nextBtn.innerHTML = '›';
+          nextBtn.addEventListener('click', () => stepSlide(1));
+
+          stage.appendChild(prevBtn);
+          stage.appendChild(nextBtn);
+
+          let touchStartX = 0;
+          stage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+          }, { passive: true });
+          stage.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) {
+              stepSlide(dx < 0 ? 1 : -1);
+            }
+          }, { passive: true });
+        }
+
+        modalMedia.appendChild(stage);
+
+        // Caption & slide counter bar
+        const hasCaptions = activeSlides.some((item) => item.caption);
+        if (hasCaptions || activeSlides.length > 1) {
+          const footer = document.createElement('div');
+          footer.className = 'carousel-footer';
+
+          const cap = document.createElement('p');
+          cap.className = 'carousel-caption';
+          captionEl = cap;
+          footer.appendChild(cap);
+
+          if (activeSlides.length > 1) {
+            const counter = document.createElement('span');
+            counter.className = 'carousel-counter';
+            counterEl = counter;
+            footer.appendChild(counter);
+          }
+
+          modalMedia.appendChild(footer);
+        }
+
+        updateCarousel();
+      }
+
+      function openModal(projectKey) {
+        const data = PROJECTS[projectKey];
+        if (!data) return;
+
+        lastFocusedEl = document.activeElement;
+
+        modalTitle.textContent = data.title;
+        modalMeta.textContent = data.meta;
+
+        buildMedia(data.images);
+
+        modalBody.innerHTML = '';
+        const descP = document.createElement('p');
+        descP.textContent = data.description;
+
+        const highlightsWrap = document.createElement('div');
+        const label = document.createElement('div');
+        label.className = 'modal-section-label';
+        label.textContent = data.highlightsLabel;
+
+        const highlightsP = document.createElement('p');
+        highlightsP.textContent = data.highlights;
+
+        highlightsWrap.appendChild(label);
+        highlightsWrap.appendChild(highlightsP);
+        modalBody.appendChild(descP);
+        modalBody.appendChild(highlightsWrap);
+
+        modalTags.innerHTML = '';
+        data.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'modal-tag';
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+
+        modalCard.scrollTop = 0;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-project]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-project')));
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeModal();
+        if (event.key === 'ArrowLeft') stepSlide(-1);
+        if (event.key === 'ArrowRight') stepSlide(1);
+      });
+    })();
+  </script>
+</body>
+</html>
