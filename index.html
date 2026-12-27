@@ -892,7 +892,7 @@
       <!-- Row 1: About (Full Width) -->
       <article class="tile tile-about">
         <p class="tile-desc">
-          Undergraduate student at Georgia Tech studying Electrical Engineering and Applied Languages & Intercultural Studies (Chinese). Experienced enthusiast of hands-on hardware like PCBs, FPGAs, and embedded systems. Currently training to be a Prototyping Instructor at the Invention Studio.
+          Undergraduate student at Georgia Tech studying Electrical Engineering and Applied Languages & Intercultural Studies (Chinese). Experienced enthusiast of hands-on hardware like PCBs, FPGAs, and embedded systems. Currently training to be a Prototyping Instructor at the GT Invention Studio.
         </p>
       </article>
 
@@ -908,10 +908,10 @@
 
       <button type="button" class="tile tile-project tile-esp32" data-project="esp32">
         <div class="tile-top">
-          <span class="tile-title">ESP32-C6 Gaming System</span>
+          <span class="tile-title">ESP32 Game and Gaming System</span>
           <span class="tile-arrow" aria-hidden="true">↗</span>
         </div>
-        <p class="tile-desc">Real-time RISC-V embedded console & multi-peripheral breadboard</p>
+        <p class="tile-desc">ESP32 and multi-peripheral breadboard for running a custom game</p>
       </button>
 
       <button type="button" class="tile tile-project tile-rppg" data-project="rppg">
@@ -919,7 +919,7 @@
           <span class="tile-title">rPPG Heart Rate Monitor</span>
           <span class="tile-arrow" aria-hidden="true">↗</span>
         </div>
-        <p class="tile-desc">Contactless facial heart rate extraction on Raspberry Pi 5</p>
+        <p class="tile-desc">Contactless facial heart rate extraction using Raspberry Pi 5 and DSP</p>
       </button>
 
       <!-- Row 3: LinkedIn & Contact -->
@@ -983,7 +983,7 @@
         { text: 'electrical engineer'},
         { text: 'georgia tech undergrad'},
         { text: 'chinese major pursuer'},
-        { text: 'placeholder aslkfjalsdfjaslkdfjasldkfjaklsdfjklsa'},
+        { text: 'connoisseur of projects unfinished'},
       ];
 
       const textEl = document.getElementById('typewriter-text');
@@ -1040,42 +1040,42 @@
     const PROJECTS = {
       calligraphy: {
         title: '4-DOF Voice-Controlled CNC Calligraphy Machine',
-        meta: 'oct 2026 – present · in progress',
+        meta: 'nov 2026 – present · in progress',
         images: [
           {
             src: 'images/xsfj_parts.jpeg',
             alt: '4-DOF Voice-Controlled CNC Calligraphy Machine hardware components',
-            caption: 'Mechanical and electrical hardware components for the 4-DOF sand calligraphy rig.'
+            caption: 'Electrical hardware components, most of which are for the calligraphy machine.'
           }
         ],
         description:
-          '4-axis motion control system combining a Raspberry Pi 5 I2S Mandarin voice pipeline with a Verilog FPGA controller (SPI interface, hardware FIFO buffer, Bresenham stepper interpolator, and 50 Hz PWM generators).',
+          'Machine for writing Chinese calligraphy given voice commands. Uses a 4-axis motion control system combining a Raspberry Pi 5 for Mandarin voice recognition and route planning with an FPGA for precise motor control. Writes in a sand bed and has a powered arm for re-smoothing the surface, resulting in infinite repeatability without outside intervention.',
         highlightsLabel: 'hardware highlights',
         highlights:
-          'Custom 100W 20V USB-C PD multi-rail power and driver PCB, dual 5A buck converters isolating logic and actuator rails, bipolar stepper drivers at 0.0125 mm spatial resolution with sensorless back-EMF homing, a CAD-modeled quill-and-spline rotary pen, and an automated servo-actuated leveling rake for sand-bed resets.',
-        tags: ['verilog', 'fpga', 'kicad', 'raspberry pi 5', '4-dof cnc']
+          'Custom multi-rail power and driver PCB, dual 5A buck converters isolating logic and actuator rails, CoreXY system for carriage control, and much more (will provide a more thorough description when the project is completed).',
+        tags: ['fpga', 'raspberry pi 5', 'robotics']
       },
       esp32: {
-        title: 'ESP32-C6 Real-Time Embedded Gaming System',
+        title: 'ESP32 Real-Time Embedded Gaming System',
         meta: 'nov 2026',
         images: [
           {
             src: 'images/game.jpeg',
-            alt: 'ESP32-C6 Real-Time Embedded Gaming System breadboard',
+            alt: 'ESP32 Real-Time Embedded Gaming System breadboard',
             caption: 'Game as seen on the 144x144 display.'
           },
           {
             src: 'images/game_wiring.jpeg',
-            alt: 'ESP32-C6 Real-Time Embedded Gaming System breadboard',
-            caption: 'Multi-peripheral ESP32-C6 breadboard with tactile switches, 5-way nav switch, and speaker.'
+            alt: 'ESP32 Real-Time Embedded Gaming System breadboard',
+            caption: 'Breadboard with ESP32, tactile switches, 5-way nav switch, and speaker.'
           }
         ],
         description:
-          'Real-time embedded C firmware developed for a 32-bit RISC-V ESP32-C6 using ESP-IDF and PlatformIO.',
+          'Real-time gaming system utilizing embedded C firmware developed for a ESP32-C6 using ESP-IDF and PlatformIO. Breadboard configured with various peripherals connected to the ESP32, allowing for the game to be seen and interacted with.',
         highlightsLabel: 'technical highlights',
         highlights:
-          'Custom heap-allocated doubly linked list, RTOS 40 ms frame loop, dirty-region sprite blitting, and static-buffer HUD caching to prevent display flicker under heavy load. Built and validated on a multi-peripheral breadboard with a UART color uLCD screen, speaker amplifier circuit, 5-way navigation switch, pushbuttons, LED, and serial debug telemetry.',
-        tags: ['embedded c', 'esp32-c6', 'risc-v', 'rtos', 'uart']
+          'Custom heap-allocated doubly linked list, RTOS 40 ms frame loop, and static-buffer HUD caching to prevent display flicker under heavy computational load. Built and validated on a breadboard with a UART uLCD screen, speaker amplifier circuit, 5-way navigation switch, pushbuttons, and built-in LED.',
+        tags: ['embedded c', 'esp32-c6', 'rtos', 'uart', 'rapid prototyping']
       },
       rppg: {
         title: 'Raspberry Pi Remote Photoplethysmography (rPPG) System',
@@ -1084,15 +1084,15 @@
           {
             src: 'images/photopleth.jpeg',
             alt: 'Raspberry Pi Remote Photoplethysmography System',
-            caption: 'Raspberry Pi 5 and Camera Module 3 setup for contactless heart rate extraction.'
+            caption: 'Output of the system being run on the Raspberry Pi as seen when remotely accessed from a laptop.'
           }
         ],
         description:
-          'Contactless heart rate monitor built on a Raspberry Pi 5 with Camera Module 3, thermal pads, and active fan cooling for real-time facial video processing over SSH.',
+          "Contactless heart rate monitor built on a Raspberry Pi 5 with Camera Module 3, utilizes various signal processing techniques to extract data from the images.",
         highlightsLabel: 'technical highlights',
         highlights:
-          'Python and OpenCV pipeline isolating forehead tracking for signal reliability, buffering 10 seconds of green-channel intensity, filtering non-vital noise with a Butterworth bandpass filter, and extracting heart rate via Fast Fourier Transform (FFT).',
-        tags: ['python', 'opencv', 'dsp / fft', 'raspberry pi 5']
+          'Python and OpenCV script isolates forehead for stable readings, creates a buffer of last 10 seconds of green-channel intensity, filters non-vital noise with a Butterworth bandpass filter, and extracts heart rate (which is the largest magnitude signal) via a Fast Fourier Transform (FFT).',
+        tags: ['python', 'opencv', 'dsp / fft', 'raspberry pi 5', 'linux']
       }
     };
 
@@ -1246,15 +1246,15 @@
 
         modalBody.innerHTML = '';
         const descP = document.createElement('p');
-        descP.textContent = data.description;
+        descP.innerHTML = data.description;
 
         const highlightsWrap = document.createElement('div');
         const label = document.createElement('div');
         label.className = 'modal-section-label';
-        label.textContent = data.highlightsLabel;
+        label.innerHTML = data.highlightsLabel;
 
         const highlightsP = document.createElement('p');
-        highlightsP.textContent = data.highlights;
+        highlightsP.innerHTML = data.highlights;
 
         highlightsWrap.appendChild(label);
         highlightsWrap.appendChild(highlightsP);
